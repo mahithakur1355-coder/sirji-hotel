@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siriji Hotel & Kitchen — Best Hotel, Bakery & Fast Food | Order Online Now</title>
+    <meta name="description" content="Order delicious pizza, burgers, snacks & breads from Siriji Hotel & Kitchen. Online booking & home delivery available.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #FFA500 0%, #FF8C00 50%, #5D4037 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .sticky-order-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .loading-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #FF4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-orange-500 p-2 rounded-lg shadow-lg">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="8" fill="white"/>
+                            <path d="M8 12h24v2H8v-2zm0 6h24v2H8v-2zm0 6h16v2H8v-2z" fill="#FF8C00"/>
+                            <circle cx="30" cy="10" r="4" fill="#FF8C00"/>
+                            <path d="M12 8c0-2.2 1.8-4 4-4s4 1.8 4 4v2H12V8z" fill="#FF8C00"/>
+                            <rect x="10" y="28" width="20" height="8" rx="2" fill="#FF8C00"/>
+                            <circle cx="15" cy="32" r="1.5" fill="white"/>
+                            <circle cx="25" cy="32" r="1.5" fill="white"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-orange-500">Siriji Hotel & Kitchen</div>
+                        <div class="text-xs text-gray-500 -mt-1">Premium Dining Experience</div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-orange-500 font-medium">Home</a>
+                    <a href="#menu" class="nav-link text-gray-700 hover:text-orange-500 font-medium">Menu</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-orange-500 font-medium">About</a>
+                    <a href="#booking" class="nav-link text-gray-700 hover:text-orange-500 font-medium">Book Table</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-orange-500 font-medium">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="cartBtn" class="relative p-2 text-gray-700 hover:text-orange-500">
+                        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        <span id="cartCount" class="cart-badge hidden">0</span>
+                    </button>
+                    <button id="loginBtn" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600">Login</button>
+                    <button id="adminBtn" class="bg-amber-800 text-white px-4 py-2 rounded-lg hover:bg-amber-900">Admin</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="mainContent">
+        <!-- Home Section -->
+        <section id="home" class="relative overflow-hidden">
+            <!-- Professional Banner Background -->
+            <div class="absolute inset-0 bg-gradient-to-br from-orange-600 via-orange-500 to-amber-600"></div>
+            <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+            
+            <!-- Decorative Elements -->
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
+                <div class="absolute top-10 left-10 w-20 h-20 bg-white bg-opacity-10 rounded-full animate-pulse"></div>
+                <div class="absolute top-32 right-20 w-16 h-16 bg-white bg-opacity-10 rounded-full animate-pulse delay-1000"></div>
+                <div class="absolute bottom-20 left-32 w-12 h-12 bg-white bg-opacity-10 rounded-full animate-pulse delay-2000"></div>
+                <div class="absolute bottom-40 right-10 w-24 h-24 bg-white bg-opacity-10 rounded-full animate-pulse delay-500"></div>
+            </div>
+            
+            <div class="relative z-10 text-white py-20 lg:py-32">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="text-center lg:text-left">
+                            <!-- Main Logo & Brand -->
+                            <div class="flex justify-center lg:justify-start items-center space-x-4 mb-8">
+                                <div class="bg-white p-4 rounded-2xl shadow-2xl">
+                                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="60" height="60" rx="12" fill="#FF8C00"/>
+                                        <path d="M15 20h30v3H15v-3zm0 8h30v3H15v-3zm0 8h20v3H15v-3z" fill="white"/>
+                                        <circle cx="42" cy="15" r="6" fill="white"/>
+                                        <path d="M20 12c0-3.3 2.7-6 6-6s6 2.7 6 6v3H20v-3z" fill="white"/>
+                                        <rect x="18" y="40" width="24" height="10" rx="3" fill="white"/>
+                                        <circle cx="24" cy="45" r="2" fill="#FF8C00"/>
+                                        <circle cx="36" cy="45" r="2" fill="#FF8C00"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h1 class="text-4xl lg:text-6xl font-bold mb-2">Siriji Hotel</h1>
+                                    <h2 class="text-2xl lg:text-3xl font-semibold text-orange-200">& Kitchen</h2>
+                                    <p class="text-orange-100 text-sm mt-1">Est. 2010 • Premium Dining Experience</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Tagline -->
+                            <div class="mb-8">
+                                <h3 class="text-2xl lg:text-3xl font-bold mb-4 text-orange-100">
+                                    "Where Taste Meets Tradition"
+                                </h3>
+                                <p class="text-lg lg:text-xl mb-6 text-orange-50 leading-relaxed">
+                                    Experience authentic flavors, premium quality, and exceptional hospitality. 
+                                    From traditional Indian cuisine to modern fast food - we serve happiness on every plate.
+                                </p>
+                            </div>
+                            
+                            <!-- Key Features -->
+                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                                <div class="text-center p-3 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm">
+                                    <div class="text-2xl mb-2">🍽️</div>
+                                    <div class="text-sm font-semibold">50+ Items</div>
+                                </div>
+                                <div class="text-center p-3 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm">
+                                    <div class="text-2xl mb-2">🚚</div>
+                                    <div class="text-sm font-semibold">Free Delivery</div>
+                                </div>
+                                <div class="text-center p-3 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm">
+                                    <div class="text-2xl mb-2">⭐</div>
+                                    <div class="text-sm font-semibold">4.8 Rating</div>
+                                </div>
+                                <div class="text-center p-3 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm">
+                                    <div class="text-2xl mb-2">🕐</div>
+                                    <div class="text-sm font-semibold">11AM-11PM</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                                <button onclick="showSection('menu')" class="bg-white text-orange-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-orange-50 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                                    🍽️ Order Now
+                                </button>
+                                <button onclick="showSection('booking')" class="border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:text-orange-600 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                                    🪑 Book Table
+                                </button>
+                                <a href="tel:+919876543210" class="border-2 border-orange-200 text-orange-100 px-6 py-4 rounded-xl font-semibold hover:bg-orange-200 hover:text-orange-800 transition-all duration-300">
+                                    📞 Call Now
+                                </a>
+                                <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="bg-green-500 text-white px-6 py-4 rounded-xl font-semibold hover:bg-green-600 transition-all duration-300 shadow-lg">
+                                    📱 WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Professional Food Showcase -->
+                        <div class="relative">
+                            <div class="grid grid-cols-2 gap-4">
+                                <!-- Main Featured Image -->
+                                <div class="col-span-2 relative">
+                                    <div class="bg-white p-2 rounded-2xl shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-300">
+                                        <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=500&h=300&fit=crop&auto=format&q=85" alt="Delicious Margherita Pizza" class="w-full h-48 object-cover rounded-xl" onerror="this.src='https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=500&h=300&fit=crop&auto=format&q=85'; this.alt='Fresh Pizza - Siriji Special';">
+                                        <div class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                            Bestseller
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Secondary Images -->
+                                <div class="relative">
+                                    <div class="bg-white p-2 rounded-xl shadow-xl transform -rotate-2 hover:rotate-0 transition-transform duration-300">
+                                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=250&fit=crop&auto=format&q=85" alt="Juicy Chicken Burger" class="w-full h-32 object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&h=250&fit=crop&auto=format&q=85'; this.alt='Fresh Burger - Siriji Kitchen';">
+                                    </div>
+                                </div>
+                                
+                                <div class="relative">
+                                    <div class="bg-white p-2 rounded-xl shadow-xl transform rotate-2 hover:rotate-0 transition-transform duration-300">
+                                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&h=250&fit=crop&auto=format&q=85" alt="Traditional Indian Thali" class="w-full h-32 object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1563379091339-03246963d51a?w=400&h=250&fit=crop&auto=format&q=85'; this.alt='Special Thali - Siriji Hotel';">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Additional Food Items Row -->
+                            <div class="grid grid-cols-3 gap-3 mt-4">
+                                <div class="bg-white p-2 rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+                                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&h=200&fit=crop&auto=format&q=85" alt="Crispy Samosa" class="w-full h-20 object-cover rounded" onerror="this.src='https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=300&h=200&fit=crop&auto=format&q=85'; this.alt='Fresh Samosa - Siriji Snacks';">
+                                    <p class="text-xs text-center mt-1 font-semibold">Samosa</p>
+                                </div>
+                                
+                                <div class="bg-white p-2 rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+                                    <img src="https://images.unsplash.com/photo-1539252554453-80ab65ce3586?w=300&h=200&fit=crop&auto=format&q=85" alt="Club Sandwich" class="w-full h-20 object-cover rounded" onerror="this.src='https://images.unsplash.com/photo-1481070555726-e2fe8357725c?w=300&h=200&fit=crop&auto=format&q=85'; this.alt='Fresh Sandwich - Siriji Kitchen';">
+                                    <p class="text-xs text-center mt-1 font-semibold">Sandwich</p>
+                                </div>
+                                
+                                <div class="bg-white p-2 rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+                                    <img src="https://images.unsplash.com/photo-1563379091339-03246963d51a?w=300&h=200&fit=crop&auto=format&q=85" alt="Aromatic Biryani" class="w-full h-20 object-cover rounded" onerror="this.src='https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=200&fit=crop&auto=format&q=85'; this.alt='Special Biryani - Siriji Hotel';">
+                                    <p class="text-xs text-center mt-1 font-semibold">Biryani</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Floating Elements -->
+                            <div class="absolute -top-4 -right-4 bg-yellow-400 text-yellow-900 px-4 py-2 rounded-full font-bold text-sm shadow-lg animate-bounce">
+                                ⚡ Fast Delivery
+                            </div>
+                            <div class="absolute -bottom-4 -left-4 bg-green-500 text-white px-4 py-2 rounded-full font-bold text-sm shadow-lg">
+                                ✅ Fresh & Hygienic
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bottom Stats Bar -->
+                    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6">
+                            <div class="text-3xl font-bold text-orange-200">13+</div>
+                            <div class="text-orange-100">Years Experience</div>
+                        </div>
+                        <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6">
+                            <div class="text-3xl font-bold text-orange-200">50K+</div>
+                            <div class="text-orange-100">Happy Customers</div>
+                        </div>
+                        <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6">
+                            <div class="text-3xl font-bold text-orange-200">100+</div>
+                            <div class="text-orange-100">Daily Orders</div>
+                        </div>
+                        <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6">
+                            <div class="text-3xl font-bold text-orange-200">4.8⭐</div>
+                            <div class="text-orange-100">Customer Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="py-16 bg-white hidden">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Delicious Menu</h2>
+                    <p class="text-gray-600 text-lg">Explore our wide variety of fresh and tasty dishes</p>
+                </div>
+
+                <!-- Menu Categories -->
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button onclick="filterMenu('all')" class="menu-filter bg-orange-500 text-white px-6 py-2 rounded-full font-medium">All Items</button>
+                    <button onclick="filterMenu('snacks')" class="menu-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-orange-500 hover:text-white">Snacks</button>
+                    <button onclick="filterMenu('breads')" class="menu-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-orange-500 hover:text-white">Breads</button>
+                    <button onclick="filterMenu('pizza')" class="menu-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-orange-500 hover:text-white">Pizza</button>
+                    <button onclick="filterMenu('burger')" class="menu-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-orange-500 hover:text-white">Burgers</button>
+                    <button onclick="filterMenu('sandwich')" class="menu-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-orange-500 hover:text-white">Sandwiches</button>
+                    <button onclick="filterMenu('fastfood')" class="menu-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-orange-500 hover:text-white">Fast Food</button>
+                    <button onclick="filterMenu('special')" class="menu-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-orange-500 hover:text-white">Special Meals</button>
+                </div>
+
+                <!-- Menu Items Grid -->
+                <div id="menuGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Menu items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16 bg-gray-100 hidden">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">About Siriji Hotel & Kitchen</h2>
+                    <p class="text-gray-600 text-lg">Our story of culinary excellence and hospitality</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Our Story</h3>
+                        <p class="text-gray-600 mb-6">
+                            Established in 2010, Siriji Hotel & Kitchen has been serving authentic and delicious food to our valued customers. 
+                            We started as a small family restaurant and have grown into a premium dining destination known for quality, 
+                            taste, and exceptional service.
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            Our mission is to provide fresh, hygienic, and flavorful food that brings families and friends together. 
+                            We use only the finest ingredients and traditional cooking methods to ensure every dish meets our high standards.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-4 mt-8">
+                            <div class="text-center p-4 bg-white rounded-lg shadow">
+                                <div class="text-3xl font-bold text-orange-500">13+</div>
+                                <div class="text-gray-600">Years Experience</div>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-lg shadow">
+                                <div class="text-3xl font-bold text-orange-500">50K+</div>
+                                <div class="text-gray-600">Happy Customers</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-lg shadow card-hover">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2">👨‍🍳 Expert Chefs</h4>
+                            <p class="text-gray-600">Our experienced chefs bring years of culinary expertise to create memorable dining experiences.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow card-hover">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2">🥗 Fresh Ingredients</h4>
+                            <p class="text-gray-600">We source the freshest ingredients daily to ensure quality and taste in every dish.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow card-hover">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2">🧼 Hygiene Standards</h4>
+                            <p class="text-gray-600">Maintaining the highest hygiene standards with regular sanitization and quality checks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Table Booking Section -->
+        <section id="booking" class="py-16 bg-white hidden">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Book Your Table</h2>
+                    <p class="text-gray-600 text-lg">Reserve your dining experience with us</p>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-lg shadow-lg">
+                    <form id="bookingForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Full Name *</label>
+                                <input type="text" id="bookingName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Phone Number *</label>
+                                <input type="tel" id="bookingPhone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Date *</label>
+                                <input type="date" id="bookingDate" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Time *</label>
+                                <select id="bookingTime" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                                    <option value="">Select Time</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="11:30">11:30 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="12:30">12:30 PM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="13:30">1:30 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="19:00">7:00 PM</option>
+                                    <option value="19:30">7:30 PM</option>
+                                    <option value="20:00">8:00 PM</option>
+                                    <option value="20:30">8:30 PM</option>
+                                    <option value="21:00">9:00 PM</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Guests *</label>
+                                <select id="bookingGuests" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                                    <option value="">Select Guests</option>
+                                    <option value="1">1 Person</option>
+                                    <option value="2">2 People</option>
+                                    <option value="3">3 People</option>
+                                    <option value="4">4 People</option>
+                                    <option value="5">5 People</option>
+                                    <option value="6">6 People</option>
+                                    <option value="7">7 People</option>
+                                    <option value="8">8 People</option>
+                                    <option value="more">More than 8</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Special Requests</label>
+                            <textarea id="bookingRequests" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Any special requirements or dietary preferences..."></textarea>
+                        </div>
+
+                        <div class="flex items-center space-x-2">
+                            <input type="checkbox" id="preOrder" class="w-4 h-4 text-orange-500 border-gray-300 rounded focus:ring-orange-500">
+                            <label for="preOrder" class="text-gray-700">I want to pre-order food items</label>
+                        </div>
+
+                        <button type="submit" class="w-full bg-orange-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-orange-600 transition">
+                            Book Table Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 bg-gray-100 hidden">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Contact Us</h2>
+                    <p class="text-gray-600 text-lg">Get in touch with us for any queries or feedback</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <div class="bg-white p-8 rounded-lg shadow-lg">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-orange-500 p-3 rounded-full">
+                                        <i data-lucide="map-pin" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Address</h4>
+                                        <p class="text-gray-600">123 Food Street, Restaurant District, City - 123456</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-orange-500 p-3 rounded-full">
+                                        <i data-lucide="phone" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Phone</h4>
+                                        <p class="text-gray-600">+91 98765 43210</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-green-500 p-3 rounded-full">
+                                        <i data-lucide="message-circle" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">WhatsApp</h4>
+                                        <p class="text-gray-600">+91 98765 43210</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-orange-500 p-3 rounded-full">
+                                        <i data-lucide="mail" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Email</h4>
+                                        <p class="text-gray-600">info@sirijihotel.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-orange-500 p-3 rounded-full">
+                                        <i data-lucide="clock" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Opening Hours</h4>
+                                        <p class="text-gray-600">Mon-Sun: 11:00 AM - 11:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="bg-white p-8 rounded-lg shadow-lg">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">Send us a Message</h3>
+                            
+                            <form id="contactForm" class="space-y-6">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Name *</label>
+                                    <input type="text" id="contactName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Email *</label>
+                                    <input type="email" id="contactEmail" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Phone</label>
+                                    <input type="tel" id="contactPhone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Message *</label>
+                                    <textarea id="contactMessage" rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Your message..."></textarea>
+                                </div>
+                                
+                                <button type="submit" class="w-full bg-orange-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-orange-600 transition">
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800">Your Cart</h3>
+                <button id="closeCart" class="text-gray-500 hover:text-gray-700">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+            <div class="text-center text-gray-500 py-8">
+                <i data-lucide="shopping-cart" class="w-16 h-16 mx-auto mb-4 text-gray-300"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        
+        <div id="cartFooter" class="border-t p-6 hidden">
+            <div class="space-y-4">
+                <div class="flex justify-between items-center text-lg font-semibold">
+                    <span>Total:</span>
+                    <span id="cartTotal">₹0</span>
+                </div>
+                
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-2">
+                        <input type="radio" name="orderType" value="delivery" checked class="text-orange-500">
+                        <span>Home Delivery (Free)</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="radio" name="orderType" value="pickup" class="text-orange-500">
+                        <span>Pickup (Free)</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="radio" name="orderType" value="dinein" class="text-orange-500">
+                        <span>Dine-in (Free)</span>
+                    </label>
+                </div>
+                
+                <div class="space-y-2">
+                    <button id="checkoutBtn" class="w-full bg-orange-500 text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition">
+                        Proceed to Checkout
+                    </button>
+                    <button id="whatsappCheckout" class="w-full bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition">
+                        📱 Order via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Complete Your Order</h3>
+                <button id="closeCheckout" class="text-gray-500 hover:text-gray-700">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <form id="checkoutForm" class="space-y-6">
+                <!-- Customer Details -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="text-lg font-semibold mb-4">📋 Customer Details</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Full Name *</label>
+                            <input type="text" id="checkoutName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Phone Number *</label>
+                            <input type="tel" id="checkoutPhone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="block text-gray-700 font-medium mb-2">Email (Optional)</label>
+                        <input type="email" id="checkoutEmail" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                    </div>
+                </div>
+
+                <!-- Delivery Address (shown only for delivery) -->
+                <div id="deliveryAddressSection" class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="text-lg font-semibold mb-4">🏠 Delivery Address</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Complete Address *</label>
+                            <textarea id="checkoutAddress" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" placeholder="House/Flat No., Street, Area, Landmark"></textarea>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">City *</label>
+                                <input type="text" id="checkoutCity" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Pincode *</label>
+                                <input type="text" id="checkoutPincode" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Type Selection -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="text-lg font-semibold mb-4">📦 Order Type</h4>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-white cursor-pointer">
+                            <input type="radio" name="checkoutOrderType" value="delivery" checked class="text-orange-500" onchange="toggleDeliveryAddress()">
+                            <div class="flex-1">
+                                <div class="font-medium">🚚 Home Delivery</div>
+                                <div class="text-sm text-gray-600">Free delivery to your doorstep (30-45 mins)</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-white cursor-pointer">
+                            <input type="radio" name="checkoutOrderType" value="pickup" class="text-orange-500" onchange="toggleDeliveryAddress()">
+                            <div class="flex-1">
+                                <div class="font-medium">🏃 Pickup</div>
+                                <div class="text-sm text-gray-600">Collect from restaurant (15-20 mins)</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-white cursor-pointer">
+                            <input type="radio" name="checkoutOrderType" value="dinein" class="text-orange-500" onchange="toggleDeliveryAddress()">
+                            <div class="flex-1">
+                                <div class="font-medium">🍽️ Dine-in</div>
+                                <div class="text-sm text-gray-600">Enjoy at our restaurant</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="text-lg font-semibold mb-4">💳 Payment Method</h4>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-white cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="online" checked class="text-orange-500">
+                            <div class="flex-1">
+                                <div class="font-medium">💳 Online Payment</div>
+                                <div class="text-sm text-gray-600">Pay securely with UPI, Card, or Net Banking</div>
+                            </div>
+                            <div class="text-green-600 font-semibold">Recommended</div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-white cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="cod" class="text-orange-500">
+                            <div class="flex-1">
+                                <div class="font-medium">💵 Cash on Delivery</div>
+                                <div class="text-sm text-gray-600">Pay with cash when order arrives</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-white cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="cash" class="text-orange-500">
+                            <div class="flex-1">
+                                <div class="font-medium">💰 Pay at Restaurant</div>
+                                <div class="text-sm text-gray-600">Pay with cash at pickup/dine-in</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="bg-orange-50 p-4 rounded-lg">
+                    <h4 class="text-lg font-semibold mb-4">📋 Order Summary</h4>
+                    <div id="checkoutOrderSummary" class="space-y-2 mb-4">
+                        <!-- Order items will be populated here -->
+                    </div>
+                    <div class="border-t pt-4">
+                        <div class="flex justify-between items-center text-xl font-bold text-orange-600">
+                            <span>Total Amount:</span>
+                            <span id="checkoutFinalTotal">₹0</span>
+                        </div>
+                        <div class="text-sm text-green-600 mt-1">✅ Free Delivery • No Hidden Charges</div>
+                    </div>
+                </div>
+
+                <!-- Special Instructions -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">📝 Special Instructions (Optional)</label>
+                    <textarea id="checkoutInstructions" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" placeholder="Any special requests for your order..."></textarea>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-orange-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-orange-600 transition">
+                        🛒 Place Order
+                    </button>
+                    <button type="button" onclick="closeCheckoutModal()" class="bg-gray-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-gray-600 transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Processing Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-2xl w-full max-w-md text-center">
+            <div class="mb-6">
+                <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="credit-card" class="w-8 h-8 text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Processing Payment</h3>
+                <p class="text-gray-600">Please wait while we process your payment...</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="bg-gray-100 p-4 rounded-lg">
+                    <div class="text-sm text-gray-600 mb-2">Amount to Pay</div>
+                    <div id="paymentAmount" class="text-2xl font-bold text-orange-500">₹0</div>
+                </div>
+                
+                <div class="loading-skeleton h-4 rounded"></div>
+                <div class="loading-skeleton h-4 rounded w-3/4 mx-auto"></div>
+                
+                <div class="text-sm text-gray-500 mt-4">
+                    🔒 Your payment is secure and encrypted
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div id="orderSuccessModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-2xl w-full max-w-md text-center">
+            <div class="mb-6">
+                <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="check" class="w-8 h-8 text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Order Placed Successfully!</h3>
+                <p class="text-gray-600">Thank you for your order. We'll prepare it with love!</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <div class="text-sm text-gray-600 mb-1">Order ID</div>
+                    <div id="successOrderId" class="text-lg font-bold text-green-600">#12345</div>
+                </div>
+                
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <div class="text-sm text-gray-600 mb-1">Estimated Time</div>
+                    <div id="successEstimatedTime" class="text-lg font-bold text-blue-600">30-45 minutes</div>
+                </div>
+                
+                <div class="space-y-2">
+                    <button onclick="trackOrder()" class="w-full bg-orange-500 text-white py-2 px-4 rounded-lg hover:bg-orange-600 transition">
+                        📍 Track Order
+                    </button>
+                    <button onclick="closeOrderSuccess()" class="w-full bg-gray-200 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-300 transition">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-2xl w-full max-w-md">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Customer Login</h3>
+                <button id="closeLogin" class="text-gray-500 hover:text-gray-700">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                    <input type="tel" id="loginPhone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="+91 98765 43210">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">OTP</label>
+                    <input type="text" id="loginOTP" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Enter 6-digit OTP">
+                </div>
+                
+                <button type="button" id="sendOTP" class="w-full bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition">
+                    Send OTP
+                </button>
+                
+                <button type="submit" class="w-full bg-orange-500 text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition">
+                    Login
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">New customer? <button id="registerBtn" class="text-orange-500 hover:underline">Register here</button></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="hidden">
+        <div class="bg-amber-800 text-white p-4">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-bold">Admin Dashboard</h2>
+                <button id="exitAdmin" class="bg-amber-700 px-4 py-2 rounded hover:bg-amber-600">Exit Admin</button>
+            </div>
+        </div>
+        
+        <div class="flex">
+            <!-- Admin Sidebar -->
+            <div class="w-64 bg-gray-800 text-white min-h-screen">
+                <nav class="p-4">
+                    <ul class="space-y-2">
+                        <li><button onclick="showAdminSection('dashboard')" class="admin-nav w-full text-left p-3 rounded hover:bg-gray-700">📊 Dashboard</button></li>
+                        <li><button onclick="showAdminSection('menu-management')" class="admin-nav w-full text-left p-3 rounded hover:bg-gray-700">🍽️ Menu Management</button></li>
+                        <li><button onclick="showAdminSection('orders')" class="admin-nav w-full text-left p-3 rounded hover:bg-gray-700">📋 Orders</button></li>
+                        <li><button onclick="showAdminSection('bookings')" class="admin-nav w-full text-left p-3 rounded hover:bg-gray-700">🪑 Table Bookings</button></li>
+                        <li><button onclick="showAdminSection('offers')" class="admin-nav w-full text-left p-3 rounded hover:bg-gray-700">🎯 Offers & Coupons</button></li>
+                        <li><button onclick="showAdminSection('settings')" class="admin-nav w-full text-left p-3 rounded hover:bg-gray-700">⚙️ Settings</button></li>
+                        <li><button onclick="showAdminSection('users')" class="admin-nav w-full text-left p-3 rounded hover:bg-gray-700">👥 Users</button></li>
+                        <li><button onclick="showAdminSection('reports')" class="admin-nav w-full text-left p-3 rounded hover:bg-gray-700">📈 Reports</button></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Admin Content -->
+            <div class="flex-1 p-8">
+                <div id="admin-dashboard" class="admin-section">
+                    <h3 class="text-2xl font-bold mb-6">Dashboard Overview</h3>
+                    <div class="grid md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-blue-500 text-white p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold">Today's Orders</h4>
+                            <p class="text-3xl font-bold">47</p>
+                        </div>
+                        <div class="bg-green-500 text-white p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold">Revenue</h4>
+                            <p class="text-3xl font-bold">₹12,450</p>
+                        </div>
+                        <div class="bg-orange-500 text-white p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold">Table Bookings</h4>
+                            <p class="text-3xl font-bold">23</p>
+                        </div>
+                        <div class="bg-purple-500 text-white p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold">Active Users</h4>
+                            <p class="text-3xl font-bold">156</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="admin-menu-management" class="admin-section hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">Menu Management</h3>
+                        <button id="addMenuItem" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600">Add New Item</button>
+                    </div>
+                    
+                    <!-- Add/Edit Item Form -->
+                    <div id="itemForm" class="bg-white p-6 rounded-lg shadow-lg mb-6 hidden">
+                        <h4 class="text-xl font-bold mb-4" id="formTitle">Add New Menu Item</h4>
+                        <form id="menuItemForm" class="space-y-4">
+                            <input type="hidden" id="editItemId">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Item Name *</label>
+                                    <input type="text" id="itemName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Category *</label>
+                                    <select id="itemCategory" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                                        <option value="">Select Category</option>
+                                        <option value="snacks">Snacks</option>
+                                        <option value="breads">Breads</option>
+                                        <option value="pizza">Pizza</option>
+                                        <option value="burger">Burgers</option>
+                                        <option value="sandwich">Sandwiches</option>
+                                        <option value="fastfood">Fast Food</option>
+                                        <option value="special">Special Meals</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Price (₹) *</label>
+                                    <input type="number" id="itemPrice" required min="1" step="1" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" placeholder="Enter price in rupees">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Image URL</label>
+                                    <input type="url" id="itemImage" placeholder="https://example.com/image.jpg" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Description *</label>
+                                <textarea id="itemDescription" required rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" placeholder="Describe the item..."></textarea>
+                            </div>
+                            
+                            <div class="flex items-center space-x-2">
+                                <input type="checkbox" id="itemAvailable" checked class="w-4 h-4 text-orange-500">
+                                <label for="itemAvailable" class="text-gray-700">Available for order</label>
+                            </div>
+                            
+                            <div class="flex space-x-4">
+                                <button type="submit" class="bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600">Save Item</button>
+                                <button type="button" onclick="cancelItemForm()" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div id="adminMenuList" class="space-y-4">
+                        <!-- Admin menu items will be populated here -->
+                    </div>
+                </div>
+                
+                <div id="admin-orders" class="admin-section hidden">
+                    <h3 class="text-2xl font-bold mb-6">Order Management</h3>
+                    <div id="adminOrdersList" class="space-y-4">
+                        <!-- Orders will be populated here -->
+                    </div>
+                </div>
+                
+                <div id="admin-bookings" class="admin-section hidden">
+                    <h3 class="text-2xl font-bold mb-6">Table Bookings</h3>
+                    <div id="adminBookingsList" class="space-y-4">
+                        <!-- Bookings will be populated here -->
+                    </div>
+                </div>
+                
+                <div id="admin-offers" class="admin-section hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">Offers & Coupons</h3>
+                        <button id="addOffer" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600">Add New Offer</button>
+                    </div>
+                    <div id="adminOffersList" class="space-y-4">
+                        <!-- Offers will be populated here -->
+                    </div>
+                </div>
+                
+                <div id="admin-settings" class="admin-section hidden">
+                    <h3 class="text-2xl font-bold mb-6">Restaurant Settings</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Delivery Settings -->
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <h4 class="text-lg font-semibold mb-4">🚚 Delivery Settings</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Delivery Fee (₹)</label>
+                                    <input type="number" id="deliveryFeeInput" value="0" min="0" step="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" placeholder="Enter delivery fee">
+                                </div>
+                                <button onclick="updateDeliveryFee()" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600">
+                                    Update Delivery Fee
+                                </button>
+                                <p class="text-sm text-gray-600">Current delivery fee: ₹0 (Free Delivery)</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Restaurant Info -->
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <h4 class="text-lg font-semibold mb-4">🏪 Restaurant Info</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Restaurant Status</label>
+                                    <select id="restaurantStatus" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                                        <option value="open">Open</option>
+                                        <option value="busy">Busy</option>
+                                        <option value="closed">Closed</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Estimated Delivery Time (minutes)</label>
+                                    <input type="number" id="deliveryTime" value="30" min="15" max="120" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <button onclick="updateRestaurantSettings()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                                    Update Settings
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="admin-users" class="admin-section hidden">
+                    <h3 class="text-2xl font-bold mb-6">User Management</h3>
+                    <div id="adminUsersList" class="space-y-4">
+                        <!-- Users will be populated here -->
+                    </div>
+                </div>
+                
+                <div id="admin-reports" class="admin-section hidden">
+                    <h3 class="text-2xl font-bold mb-6">Reports & Analytics</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <h4 class="text-lg font-semibold mb-4">Top Selling Items</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span>Margherita Pizza</span>
+                                    <span class="font-semibold">127 orders</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Chicken Burger</span>
+                                    <span class="font-semibold">98 orders</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Veg Sandwich</span>
+                                    <span class="font-semibold">76 orders</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <h4 class="text-lg font-semibold mb-4">Monthly Revenue</h4>
+                            <div class="text-3xl font-bold text-green-500 mb-2">₹3,45,670</div>
+                            <div class="text-sm text-gray-600">+12% from last month</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div id="chatbot" class="fixed bottom-20 right-20 z-50">
+        <button id="chatToggle" class="bg-blue-500 text-white w-14 h-14 rounded-full shadow-lg hover:bg-blue-600 transition flex items-center justify-center">
+            🤖
+        </button>
+        
+        <div id="chatWindow" class="absolute bottom-16 right-0 w-80 h-96 bg-white rounded-lg shadow-2xl border hidden">
+            <div class="bg-blue-500 text-white p-4 rounded-t-lg">
+                <div class="flex justify-between items-center">
+                    <h4 class="font-semibold">🤖 Siriji AI Assistant</h4>
+                    <button id="closeChatbot" class="text-white hover:text-gray-200">✕</button>
+                </div>
+                <p class="text-sm opacity-90">How can I help you today?</p>
+            </div>
+            
+            <div id="chatMessages" class="flex-1 p-4 h-64 overflow-y-auto space-y-3">
+                <div class="bg-gray-100 p-3 rounded-lg">
+                    <p class="text-sm">👋 Hello! I'm your AI assistant. I can help you with:</p>
+                    <ul class="text-sm mt-2 space-y-1">
+                        <li>• Menu recommendations</li>
+                        <li>• Order assistance</li>
+                        <li>• Table booking</li>
+                        <li>• Restaurant information</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t">
+                <div class="flex space-x-2">
+                    <input type="text" id="chatInput" placeholder="Type your message..." class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm">
+                    <button id="sendMessage" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                        📤
+                    </button>
+                </div>
+                
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <button onclick="sendQuickMessage('Show menu')" class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs hover:bg-gray-200">Menu</button>
+                    <button onclick="sendQuickMessage('Book table')" class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs hover:bg-gray-200">Book Table</button>
+                    <button onclick="sendQuickMessage('Popular items')" class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs hover:bg-gray-200">Popular</button>
+                    <button onclick="sendQuickMessage('Contact info')" class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs hover:bg-gray-200">Contact</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Order Button -->
+    <button class="sticky-order-btn bg-orange-500 text-white px-6 py-3 rounded-full shadow-lg hover:bg-orange-600 transition" onclick="showSection('menu')">
+        🍽️ Order Now
+    </button>
+
+    <!-- Notification -->
+    <div id="notification" class="notification bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg">
+        <div class="flex items-center space-x-2">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+            <span id="notificationText">Success!</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Sample menu data with high-quality food images
+        const menuItems = [
+            // Snacks
+            { id: 1, name: "Samosa", category: "snacks", price: 25, image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop&auto=format&q=80", description: "Crispy fried pastry with spiced potato filling" },
+            { id: 2, name: "Pakora", category: "snacks", price: 35, image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&h=300&fit=crop&auto=format&q=80", description: "Deep-fried fritters with vegetables" },
+            { id: 3, name: "Spring Roll", category: "snacks", price: 45, image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=300&fit=crop&auto=format&q=80", description: "Crispy rolls with fresh vegetables" },
+            
+            // Breads
+            { id: 4, name: "Naan", category: "breads", price: 30, image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop&auto=format&q=80", description: "Soft Indian flatbread" },
+            { id: 5, name: "Roti", category: "breads", price: 20, image: "https://images.unsplash.com/photo-1574653853027-5382a3d23a15?w=400&h=300&fit=crop&auto=format&q=80", description: "Whole wheat flatbread" },
+            { id: 6, name: "Garlic Bread", category: "breads", price: 80, image: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=400&h=300&fit=crop&auto=format&q=80", description: "Toasted bread with garlic butter" },
+            
+            // Pizza
+            { id: 7, name: "Margherita Pizza", category: "pizza", price: 250, image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=400&h=300&fit=crop&auto=format&q=80", description: "Classic pizza with tomato, mozzarella, and basil" },
+            { id: 8, name: "Pepperoni Pizza", category: "pizza", price: 320, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop&auto=format&q=80", description: "Pizza topped with pepperoni and cheese" },
+            { id: 9, name: "Veggie Supreme", category: "pizza", price: 280, image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=400&h=300&fit=crop&auto=format&q=80", description: "Loaded with fresh vegetables" },
+            
+            // Burgers
+            { id: 10, name: "Chicken Burger", category: "burger", price: 150, image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop&auto=format&q=80", description: "Juicy chicken patty with fresh vegetables" },
+            { id: 11, name: "Veg Burger", category: "burger", price: 120, image: "https://images.unsplash.com/photo-1525059696034-4967a729002e?w=400&h=300&fit=crop&auto=format&q=80", description: "Plant-based patty with crisp lettuce" },
+            { id: 12, name: "Cheese Burger", category: "burger", price: 180, image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&h=300&fit=crop&auto=format&q=80", description: "Beef patty with melted cheese" },
+            
+            // Sandwiches
+            { id: 13, name: "Club Sandwich", category: "sandwich", price: 140, image: "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?w=400&h=300&fit=crop&auto=format&q=80", description: "Triple-layer sandwich with chicken and bacon" },
+            { id: 14, name: "Veg Sandwich", category: "sandwich", price: 100, image: "https://images.unsplash.com/photo-1481070555726-e2fe8357725c?w=400&h=300&fit=crop&auto=format&q=80", description: "Fresh vegetables with mayo" },
+            { id: 15, name: "Grilled Sandwich", category: "sandwich", price: 110, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop&auto=format&q=80", description: "Toasted sandwich with cheese" },
+            
+            // Fast Food
+            { id: 16, name: "French Fries", category: "fastfood", price: 80, image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=300&fit=crop&auto=format&q=80", description: "Crispy golden fries" },
+            { id: 17, name: "Chicken Wings", category: "fastfood", price: 200, image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&h=300&fit=crop&auto=format&q=80", description: "Spicy buffalo wings" },
+            { id: 18, name: "Onion Rings", category: "fastfood", price: 90, image: "https://images.unsplash.com/photo-1639024471283-03518883512d?w=400&h=300&fit=crop&auto=format&q=80", description: "Crispy battered onion rings" },
+            
+            // Special Meals
+            { id: 19, name: "Thali Special", category: "special", price: 350, image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&h=300&fit=crop&auto=format&q=80", description: "Complete Indian meal with rice, dal, vegetables" },
+            { id: 20, name: "Biryani", category: "special", price: 280, image: "https://images.unsplash.com/photo-1563379091339-03246963d51a?w=400&h=300&fit=crop&auto=format&q=80", description: "Aromatic rice with spices and meat/vegetables" },
+            { id: 21, name: "Combo Meal", category: "special", price: 220, image: "https://images.unsplash.com/photo-1571091655789-405eb7a3a3a8?w=400&h=300&fit=crop&auto=format&q=80", description: "Burger + Fries + Drink" }
+        ];
+
+        // Application state
+        let cart = [];
+        let currentUser = null;
+        let isAdmin = false;
+        let orders = [];
+        let bookings = [];
+        let offers = [];
+        let deliveryFee = 0; // Free delivery by default
+
+        // Initialize the application
+        function init() {
+            renderMenu();
+            setupEventListeners();
+            setMinDate();
+        }
+
+        // Set minimum date for booking
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').min = today;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const section = e.target.getAttribute('href').substring(1);
+                    showSection(section);
+                });
+            });
+
+            // Cart
+            document.getElementById('cartBtn').addEventListener('click', toggleCart);
+            document.getElementById('closeCart').addEventListener('click', closeCart);
+            document.getElementById('checkoutBtn').addEventListener('click', showCheckoutModal);
+            document.getElementById('whatsappCheckout').addEventListener('click', whatsappCartCheckout);
+            document.getElementById('closeCheckout').addEventListener('click', closeCheckoutModal);
+            document.getElementById('checkoutForm').addEventListener('submit', processOrder);
+
+            // Chatbot
+            document.getElementById('chatToggle').addEventListener('click', toggleChatbot);
+            document.getElementById('closeChatbot').addEventListener('click', closeChatbot);
+            document.getElementById('sendMessage').addEventListener('click', sendChatMessage);
+            document.getElementById('chatInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendChatMessage();
+            });
+
+            // Login
+            document.getElementById('loginBtn').addEventListener('click', showLogin);
+            document.getElementById('closeLogin').addEventListener('click', closeLogin);
+            document.getElementById('sendOTP').addEventListener('click', sendOTP);
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+
+            // Admin
+            document.getElementById('adminBtn').addEventListener('click', showAdminLogin);
+            document.getElementById('exitAdmin').addEventListener('click', exitAdmin);
+            document.getElementById('addMenuItem').addEventListener('click', showAddItemForm);
+            document.getElementById('menuItemForm').addEventListener('submit', handleMenuItemForm);
+
+            // Forms
+            document.getElementById('bookingForm').addEventListener('submit', handleBooking);
+            document.getElementById('contactForm').addEventListener('submit', handleContact);
+
+            // Close modals on outside click
+            document.getElementById('loginModal').addEventListener('click', (e) => {
+                if (e.target.id === 'loginModal') closeLogin();
+            });
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('#mainContent > section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show admin dashboard or main content
+            if (isAdmin) {
+                document.getElementById('adminDashboard').classList.add('hidden');
+                document.getElementById('mainContent').classList.remove('hidden');
+            }
+            
+            // Show requested section
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-orange-500');
+                link.classList.add('text-gray-700');
+            });
+            
+            const activeLink = document.querySelector(`[href="#${sectionName}"]`);
+            if (activeLink) {
+                activeLink.classList.remove('text-gray-700');
+                activeLink.classList.add('text-orange-500');
+            }
+        }
+
+        // Render menu items
+        function renderMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = '';
+
+            menuItems.filter(item => item.available !== false).forEach(item => {
+                const menuCard = document.createElement('div');
+                menuCard.className = `menu-item bg-white rounded-lg shadow-lg overflow-hidden card-hover ${item.category}`;
+                menuCard.innerHTML = `
+                    <div class="relative">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-48 object-cover" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'300\\' height=\\'200\\' viewBox=\\'0 0 300 200\\'%3E%3Crect width=\\'300\\' height=\\'200\\' fill=\\'%23FFA500\\'/%3E%3Ctext x=\\'150\\' y=\\'100\\' text-anchor=\\'middle\\' dy=\\'.3em\\' font-family=\\'Arial\\' font-size=\\'16\\' fill=\\'white\\'%3E${item.name}%3C/text%3E%3C/svg%3E'; this.alt='${item.name} - Image not available';">
+                        <div class="absolute top-2 right-2">
+                            <button onclick="orderViaWhatsApp(${item.id})" class="bg-green-500 text-white p-2 rounded-full hover:bg-green-600 transition shadow-lg" title="Order via WhatsApp">
+                                📱
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">${item.name}</h3>
+                        <p class="text-gray-600 mb-4">${item.description}</p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-orange-500">₹${item.price}</span>
+                                <div class="flex items-center space-x-2">
+                                    <select id="size-${item.id}" class="text-sm border border-gray-300 rounded px-2 py-1" onchange="updateItemPrice(${item.id})">
+                                        <option value="regular" data-multiplier="1">Regular</option>
+                                        <option value="large" data-multiplier="1.5">Large (+50%)</option>
+                                        <option value="family" data-multiplier="2">Family (+100%)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-700">Customize:</label>
+                                <div class="grid grid-cols-2 gap-2 text-xs">
+                                    <label class="flex items-center space-x-1">
+                                        <input type="checkbox" class="customize-option" data-item="${item.id}" data-price="20" data-name="Extra Cheese">
+                                        <span>Extra Cheese (+₹20)</span>
+                                    </label>
+                                    <label class="flex items-center space-x-1">
+                                        <input type="checkbox" class="customize-option" data-item="${item.id}" data-price="15" data-name="Extra Spicy">
+                                        <span>Extra Spicy (+₹15)</span>
+                                    </label>
+                                    <label class="flex items-center space-x-1">
+                                        <input type="checkbox" class="customize-option" data-item="${item.id}" data-price="25" data-name="Extra Toppings">
+                                        <span>Extra Toppings (+₹25)</span>
+                                    </label>
+                                    <label class="flex items-center space-x-1">
+                                        <input type="checkbox" class="customize-option" data-item="${item.id}" data-price="10" data-name="Less Oil">
+                                        <span>Less Oil (+₹10)</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span id="final-price-${item.id}" class="text-lg font-bold text-green-600">Final: ₹${item.price}</span>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="addToCart(${item.id})" class="flex-1 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">
+                                        🛒 Add to Cart
+                                    </button>
+                                    <button onclick="orderNowWithCustomization(${item.id})" class="flex-1 bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition">
+                                        ⚡ Order Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                menuGrid.appendChild(menuCard);
+                
+                // Add event listeners for customization options
+                setTimeout(() => {
+                    const customizeOptions = document.querySelectorAll(`.customize-option[data-item="${item.id}"]`);
+                    customizeOptions.forEach(option => {
+                        option.addEventListener('change', () => updateItemPrice(item.id));
+                    });
+                }, 100);
+            });
+        }
+
+        // Filter menu
+        function filterMenu(category) {
+            const menuItems = document.querySelectorAll('.menu-item');
+            const filterButtons = document.querySelectorAll('.menu-filter');
+
+            // Update filter buttons
+            filterButtons.forEach(btn => {
+                btn.classList.remove('bg-orange-500', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-orange-500', 'text-white');
+
+            // Filter items
+            menuItems.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Order via WhatsApp
+        function orderViaWhatsApp(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const message = `🍽️ *Order from Siriji Hotel & Kitchen*\n\n📋 *Item:* ${item.name}\n💰 *Price:* ₹${item.price}\n📝 *Description:* ${item.description}\n\n📞 Please confirm this order and let me know:\n1. Quantity needed\n2. Delivery address (if home delivery)\n3. Preferred time\n\nThank you! 🙏`;
+            
+            const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Order Now with Customization
+        function orderNowWithCustomization(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const sizeSelect = document.getElementById(`size-${itemId}`);
+            const customizeOptions = document.querySelectorAll(`.customize-option[data-item="${itemId}"]`);
+            
+            let basePrice = item.price;
+            let sizeMultiplier = parseFloat(sizeSelect.selectedOptions[0].dataset.multiplier);
+            let customizationCost = 0;
+            let customizations = [];
+            
+            customizeOptions.forEach(option => {
+                if (option.checked) {
+                    customizationCost += parseInt(option.dataset.price);
+                    customizations.push(option.dataset.name);
+                }
+            });
+            
+            const finalPrice = Math.round((basePrice * sizeMultiplier) + customizationCost);
+            const size = sizeSelect.value;
+            
+            let message = `🍽️ *Direct Order from Siriji Hotel & Kitchen*\n\n`;
+            message += `📋 *Item:* ${item.name}\n`;
+            message += `📏 *Size:* ${size.charAt(0).toUpperCase() + size.slice(1)}\n`;
+            if (customizations.length > 0) {
+                message += `🎯 *Customizations:* ${customizations.join(', ')}\n`;
+            }
+            message += `💰 *Final Price:* ₹${finalPrice}\n`;
+            message += `📝 *Description:* ${item.description}\n\n`;
+            message += `🚚 *Free Home Delivery Available*\n\n`;
+            message += `📞 Please confirm this order and provide:\n`;
+            message += `1. Quantity needed\n`;
+            message += `2. Delivery address (or pickup/dine-in preference)\n`;
+            message += `3. Preferred time\n`;
+            message += `4. Payment method\n\n`;
+            message += `Thank you! 🙏`;
+            
+            const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            
+            showNotification(`Redirecting to WhatsApp for ${item.name} order!`);
+        }
+
+        // Update item price based on customizations
+        function updateItemPrice(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const sizeSelect = document.getElementById(`size-${itemId}`);
+            const customizeOptions = document.querySelectorAll(`.customize-option[data-item="${itemId}"]`);
+            const finalPriceElement = document.getElementById(`final-price-${itemId}`);
+            
+            let basePrice = item.price;
+            let sizeMultiplier = parseFloat(sizeSelect.selectedOptions[0].dataset.multiplier);
+            let customizationCost = 0;
+            
+            customizeOptions.forEach(option => {
+                if (option.checked) {
+                    customizationCost += parseInt(option.dataset.price);
+                }
+            });
+            
+            const finalPrice = Math.round((basePrice * sizeMultiplier) + customizationCost);
+            finalPriceElement.textContent = `Final: ₹${finalPrice}`;
+        }
+
+        // Add to cart with customizations
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const sizeSelect = document.getElementById(`size-${itemId}`);
+            const customizeOptions = document.querySelectorAll(`.customize-option[data-item="${itemId}"]`);
+            
+            let basePrice = item.price;
+            let sizeMultiplier = parseFloat(sizeSelect.selectedOptions[0].dataset.multiplier);
+            let customizationCost = 0;
+            let customizations = [];
+            
+            customizeOptions.forEach(option => {
+                if (option.checked) {
+                    customizationCost += parseInt(option.dataset.price);
+                    customizations.push(option.dataset.name);
+                }
+            });
+            
+            const finalPrice = Math.round((basePrice * sizeMultiplier) + customizationCost);
+            const size = sizeSelect.value;
+            
+            const cartItem = {
+                ...item,
+                price: finalPrice,
+                originalPrice: item.price,
+                size: size,
+                customizations: customizations,
+                quantity: 1,
+                cartId: Date.now() + Math.random() // Unique cart ID for different customizations
+            };
+            
+            cart.push(cartItem);
+            updateCartUI();
+            showNotification(`${item.name} added to cart!`);
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartFooter = document.getElementById('cartFooter');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            if (totalItems > 0) {
+                cartCount.textContent = totalItems;
+                cartCount.classList.remove('hidden');
+                cartFooter.classList.remove('hidden');
+            } else {
+                cartCount.classList.add('hidden');
+                cartFooter.classList.add('hidden');
+            }
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center text-gray-500 py-8">
+                        <i data-lucide="shopping-cart" class="w-16 h-16 mx-auto mb-4 text-gray-300"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center space-x-4 p-4 border-b">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'48\\' height=\\'48\\' viewBox=\\'0 0 48 48\\'%3E%3Crect width=\\'48\\' height=\\'48\\' fill=\\'%23FFA500\\'/%3E%3Ctext x=\\'24\\' y=\\'24\\' text-anchor=\\'middle\\' dy=\\'.3em\\' font-family=\\'Arial\\' font-size=\\'10\\' fill=\\'white\\'%3E${item.name.charAt(0)}%3C/text%3E%3C/svg%3E';">
+                        <div class="flex-1">
+                            <h4 class="font-semibold">${item.name}</h4>
+                            <p class="text-gray-600">₹${item.price}</p>
+                            ${item.size !== 'regular' ? `<p class="text-xs text-blue-600">Size: ${item.size}</p>` : ''}
+                            ${item.customizations && item.customizations.length > 0 ? `<p class="text-xs text-green-600">${item.customizations.join(', ')}</p>` : ''}
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateQuantity('${item.cartId}', -1)" class="bg-gray-200 w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-300">-</button>
+                            <span class="w-8 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.cartId}', 1)" class="bg-gray-200 w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-300">+</button>
+                        </div>
+                        <button onclick="removeFromCart('${item.cartId}')" class="text-red-500 hover:text-red-700">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            // Free delivery - no extra charges
+            cartTotal.textContent = `₹${totalPrice}`;
+
+            lucide.createIcons();
+        }
+
+        // Update quantity
+        function updateQuantity(cartId, change) {
+            const item = cart.find(i => i.cartId === cartId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(cartId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(cartId) {
+            cart = cart.filter(i => i.cartId !== cartId);
+            updateCartUI();
+        }
+
+        // Toggle cart
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cartSidebar');
+            cartSidebar.classList.toggle('translate-x-full');
+        }
+
+        // Close cart
+        function closeCart() {
+            document.getElementById('cartSidebar').classList.add('translate-x-full');
+        }
+
+        // WhatsApp Cart Checkout
+        function whatsappCartCheckout() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!', 'error');
+                return;
+            }
+
+            const orderType = document.querySelector('input[name="orderType"]:checked').value;
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const finalTotal = totalPrice; // No delivery fee
+
+            let message = `🍽️ *Order from Siriji Hotel & Kitchen*\n\n`;
+            message += `📋 *Order Details:*\n`;
+            
+            cart.forEach(item => {
+                message += `• ${item.name} x${item.quantity} - ₹${item.price * item.quantity}\n`;
+                if (item.size !== 'regular') {
+                    message += `  Size: ${item.size}\n`;
+                }
+                if (item.customizations && item.customizations.length > 0) {
+                    message += `  Extras: ${item.customizations.join(', ')}\n`;
+                }
+            });
+            
+            message += `\n💰 *Total Amount:* ₹${finalTotal}\n`;
+            message += `🚚 *Free Home Delivery*\n\n`;
+            message += `📦 *Order Type:* ${orderType.charAt(0).toUpperCase() + orderType.slice(1)}\n\n`;
+            message += `📞 Please confirm this order and provide:\n`;
+            if (orderType === 'delivery') {
+                message += `1. Complete delivery address\n2. Preferred delivery time\n3. Payment method\n\n`;
+            } else {
+                message += `1. Preferred ${orderType === 'pickup' ? 'pickup' : 'dining'} time\n2. Payment method\n\n`;
+            }
+            message += `Thank you! 🙏`;
+
+            const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            
+            closeCart();
+            showNotification('Redirecting to WhatsApp for order confirmation!');
+        }
+
+        // Show checkout modal
+        function showCheckoutModal() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!', 'error');
+                return;
+            }
+
+            // Populate checkout form
+            populateCheckoutForm();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+            closeCart();
+        }
+
+        // Close checkout modal
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        // Populate checkout form
+        function populateCheckoutForm() {
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Update order summary
+            const orderSummary = document.getElementById('checkoutOrderSummary');
+            orderSummary.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center">
+                    <div class="flex-1">
+                        <div class="font-medium">${item.name} x${item.quantity}</div>
+                        ${item.size !== 'regular' ? `<div class="text-xs text-blue-600">Size: ${item.size}</div>` : ''}
+                        ${item.customizations && item.customizations.length > 0 ? `<div class="text-xs text-green-600">${item.customizations.join(', ')}</div>` : ''}
+                    </div>
+                    <div class="font-semibold">₹${item.price * item.quantity}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('checkoutFinalTotal').textContent = `₹${totalPrice}`;
+            
+            // Pre-fill customer details if logged in
+            if (currentUser) {
+                document.getElementById('checkoutName').value = currentUser.name || '';
+                document.getElementById('checkoutPhone').value = currentUser.phone || '';
+            }
+        }
+
+        // Toggle delivery address section
+        function toggleDeliveryAddress() {
+            const orderType = document.querySelector('input[name="checkoutOrderType"]:checked').value;
+            const deliverySection = document.getElementById('deliveryAddressSection');
+            
+            if (orderType === 'delivery') {
+                deliverySection.style.display = 'block';
+                // Make address fields required
+                document.getElementById('checkoutAddress').required = true;
+                document.getElementById('checkoutCity').required = true;
+                document.getElementById('checkoutPincode').required = true;
+            } else {
+                deliverySection.style.display = 'none';
+                // Remove required from address fields
+                document.getElementById('checkoutAddress').required = false;
+                document.getElementById('checkoutCity').required = false;
+                document.getElementById('checkoutPincode').required = false;
+            }
+        }
+
+        // Process order
+        function processOrder(e) {
+            e.preventDefault();
+            
+            const orderData = {
+                name: document.getElementById('checkoutName').value,
+                phone: document.getElementById('checkoutPhone').value,
+                email: document.getElementById('checkoutEmail').value,
+                orderType: document.querySelector('input[name="checkoutOrderType"]:checked').value,
+                paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
+                instructions: document.getElementById('checkoutInstructions').value,
+                items: [...cart],
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+            };
+
+            // Add address for delivery orders
+            if (orderData.orderType === 'delivery') {
+                orderData.address = {
+                    street: document.getElementById('checkoutAddress').value,
+                    city: document.getElementById('checkoutCity').value,
+                    pincode: document.getElementById('checkoutPincode').value
+                };
+            }
+
+            // Process payment based on method
+            if (orderData.paymentMethod === 'online') {
+                processOnlinePayment(orderData);
+            } else {
+                // For COD and cash payments, directly place order
+                placeOrder(orderData);
+            }
+        }
+
+        // Process online payment
+        function processOnlinePayment(orderData) {
+            closeCheckoutModal();
+            
+            // Show payment modal
+            document.getElementById('paymentAmount').textContent = `₹${orderData.total}`;
+            document.getElementById('paymentModal').classList.remove('hidden');
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                document.getElementById('paymentModal').classList.add('hidden');
+                placeOrder(orderData);
+            }, 3000);
+        }
+
+        // Place order
+        function placeOrder(orderData) {
+            const orderId = 'SHK' + Date.now();
+            
+            const order = {
+                id: orderId,
+                ...orderData,
+                status: 'confirmed',
+                timestamp: new Date()
+            };
+
+            orders.push(order);
+            
+            // Clear cart
+            cart = [];
+            updateCartUI();
+            
+            // Show success modal
+            document.getElementById('successOrderId').textContent = orderId;
+            
+            let estimatedTime = '30-45 minutes';
+            if (orderData.orderType === 'pickup') estimatedTime = '15-20 minutes';
+            if (orderData.orderType === 'dinein') estimatedTime = '10-15 minutes';
+            
+            document.getElementById('successEstimatedTime').textContent = estimatedTime;
+            document.getElementById('orderSuccessModal').classList.remove('hidden');
+            
+            // Send WhatsApp confirmation
+            sendOrderConfirmation(order);
+        }
+
+        // Send order confirmation via WhatsApp
+        function sendOrderConfirmation(order) {
+            let message = `🍽️ *Order Confirmation - Siriji Hotel & Kitchen*\n\n`;
+            message += `📋 *Order ID:* ${order.id}\n`;
+            message += `👤 *Customer:* ${order.name}\n`;
+            message += `📞 *Phone:* ${order.phone}\n\n`;
+            
+            message += `🛒 *Order Details:*\n`;
+            order.items.forEach(item => {
+                message += `• ${item.name} x${item.quantity} - ₹${item.price * item.quantity}\n`;
+                if (item.size !== 'regular') {
+                    message += `  Size: ${item.size}\n`;
+                }
+                if (item.customizations && item.customizations.length > 0) {
+                    message += `  Extras: ${item.customizations.join(', ')}\n`;
+                }
+            });
+            
+            message += `\n💰 *Total Amount:* ₹${order.total}\n`;
+            message += `💳 *Payment:* ${getPaymentMethodText(order.paymentMethod)}\n`;
+            message += `📦 *Order Type:* ${order.orderType.charAt(0).toUpperCase() + order.orderType.slice(1)}\n`;
+            
+            if (order.orderType === 'delivery' && order.address) {
+                message += `🏠 *Delivery Address:*\n${order.address.street}\n${order.address.city} - ${order.address.pincode}\n`;
+            }
+            
+            if (order.instructions) {
+                message += `📝 *Special Instructions:* ${order.instructions}\n`;
+            }
+            
+            message += `\n⏰ *Estimated Time:* ${document.getElementById('successEstimatedTime').textContent}\n`;
+            message += `🚚 *Free Delivery* • No Hidden Charges\n\n`;
+            message += `Thank you for choosing Siriji Hotel & Kitchen! 🙏`;
+
+            // Auto-send to WhatsApp (opens in new tab)
+            const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Get payment method text
+        function getPaymentMethodText(method) {
+            switch(method) {
+                case 'online': return 'Online Payment (Paid)';
+                case 'cod': return 'Cash on Delivery';
+                case 'cash': return 'Pay at Restaurant';
+                default: return method;
+            }
+        }
+
+        // Close order success modal
+        function closeOrderSuccess() {
+            document.getElementById('orderSuccessModal').classList.add('hidden');
+        }
+
+        // Track order (placeholder)
+        function trackOrder() {
+            showNotification('Order tracking feature coming soon!');
+            closeOrderSuccess();
+        }
+
+        // Show login modal
+        function showLogin() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        // Close login modal
+        function closeLogin() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        // Send OTP
+        function sendOTP() {
+            const phone = document.getElementById('loginPhone').value;
+            if (!phone) {
+                showNotification('Please enter phone number', 'error');
+                return;
+            }
+            
+            // Simulate OTP sending
+            document.getElementById('loginOTP').value = '123456'; // Demo OTP
+            showNotification('OTP sent successfully! (Demo: 123456)');
+        }
+
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+            const phone = document.getElementById('loginPhone').value;
+            const otp = document.getElementById('loginOTP').value;
+
+            if (otp === '123456') { // Demo OTP
+                currentUser = {
+                    phone: phone,
+                    name: 'Customer',
+                    addresses: []
+                };
+                
+                document.getElementById('loginBtn').textContent = 'Account';
+                closeLogin();
+                showNotification('Login successful!');
+            } else {
+                showNotification('Invalid OTP', 'error');
+            }
+        }
+
+        // Show admin login
+        function showAdminLogin() {
+            const password = prompt('Enter admin password:');
+            if (password === 'admin123') {
+                isAdmin = true;
+                document.getElementById('mainContent').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                showNotification('Admin login successful!');
+            } else {
+                showNotification('Invalid admin password', 'error');
+            }
+        }
+
+        // Exit admin
+        function exitAdmin() {
+            isAdmin = false;
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+            showSection('home');
+        }
+
+        // Show admin section
+        function showAdminSection(sectionName) {
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(`admin-${sectionName}`).classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.admin-nav').forEach(nav => {
+                nav.classList.remove('bg-gray-700');
+            });
+            event.target.classList.add('bg-gray-700');
+            
+            // Load section-specific data
+            if (sectionName === 'menu-management') {
+                loadAdminMenuItems();
+            }
+        }
+
+        // Show add item form
+        function showAddItemForm() {
+            document.getElementById('itemForm').classList.remove('hidden');
+            document.getElementById('formTitle').textContent = 'Add New Menu Item';
+            document.getElementById('menuItemForm').reset();
+            document.getElementById('editItemId').value = '';
+        }
+
+        // Cancel item form
+        function cancelItemForm() {
+            document.getElementById('itemForm').classList.add('hidden');
+        }
+
+        // Handle menu item form submission
+        function handleMenuItemForm(e) {
+            e.preventDefault();
+            
+            const editId = document.getElementById('editItemId').value;
+            const itemData = {
+                name: document.getElementById('itemName').value,
+                category: document.getElementById('itemCategory').value,
+                price: parseInt(document.getElementById('itemPrice').value),
+                image: document.getElementById('itemImage').value || `https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=200&fit=crop`,
+                description: document.getElementById('itemDescription').value,
+                available: document.getElementById('itemAvailable').checked !== false
+            };
+            
+            if (editId) {
+                // Edit existing item
+                const itemIndex = menuItems.findIndex(item => item.id == editId);
+                if (itemIndex !== -1) {
+                    // Update all properties including price
+                    Object.assign(menuItems[itemIndex], itemData);
+                    showNotification('Menu item updated successfully!');
+                }
+            } else {
+                // Add new item
+                const newItem = {
+                    id: Date.now(),
+                    available: true,
+                    ...itemData
+                };
+                menuItems.push(newItem);
+                showNotification('New menu item added successfully!');
+            }
+            
+            // Force re-render of menu and admin list
+            renderMenu();
+            loadAdminMenuItems();
+            cancelItemForm();
+        }
+
+        // Load admin menu items
+        function loadAdminMenuItems() {
+            const adminMenuList = document.getElementById('adminMenuList');
+            adminMenuList.innerHTML = menuItems.map(item => `
+                <div class="bg-white p-4 rounded-lg shadow flex items-center space-x-4">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'64\\' height=\\'64\\' viewBox=\\'0 0 64 64\\'%3E%3Crect width=\\'64\\' height=\\'64\\' fill=\\'%23FFA500\\'/%3E%3Ctext x=\\'32\\' y=\\'32\\' text-anchor=\\'middle\\' dy=\\'.3em\\' font-family=\\'Arial\\' font-size=\\'12\\' fill=\\'white\\'%3E${item.name.charAt(0)}%3C/text%3E%3C/svg%3E';">
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-lg">${item.name}</h4>
+                        <p class="text-gray-600">${item.description}</p>
+                        <div class="flex items-center space-x-4 mt-2">
+                            <span class="text-orange-500 font-bold">₹${item.price}</span>
+                            <span class="px-2 py-1 bg-gray-200 rounded text-sm">${item.category}</span>
+                            <span class="px-2 py-1 ${item.available ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800'} rounded text-sm">
+                                ${item.available ? 'Available' : 'Unavailable'}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="editMenuItem(${item.id})" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">Edit</button>
+                        <button onclick="toggleItemAvailability(${item.id})" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">
+                            ${item.available ? 'Disable' : 'Enable'}
+                        </button>
+                        <button onclick="deleteMenuItem(${item.id})" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Edit menu item
+        function editMenuItem(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (item) {
+                document.getElementById('editItemId').value = item.id;
+                document.getElementById('itemName').value = item.name || '';
+                document.getElementById('itemCategory').value = item.category || '';
+                document.getElementById('itemPrice').value = item.price || '';
+                document.getElementById('itemImage').value = item.image || '';
+                document.getElementById('itemDescription').value = item.description || '';
+                document.getElementById('itemAvailable').checked = item.available !== false;
+                
+                document.getElementById('formTitle').textContent = 'Edit Menu Item';
+                document.getElementById('itemForm').classList.remove('hidden');
+                
+                // Scroll to form
+                document.getElementById('itemForm').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Toggle item availability
+        function toggleItemAvailability(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (item) {
+                item.available = !item.available;
+                renderMenu();
+                loadAdminMenuItems();
+                showNotification(`${item.name} ${item.available ? 'enabled' : 'disabled'} successfully!`);
+            }
+        }
+
+        // Delete menu item
+        function deleteMenuItem(itemId) {
+            if (confirm('Are you sure you want to delete this menu item?')) {
+                const itemIndex = menuItems.findIndex(i => i.id === itemId);
+                if (itemIndex !== -1) {
+                    const itemName = menuItems[itemIndex].name;
+                    menuItems.splice(itemIndex, 1);
+                    renderMenu();
+                    loadAdminMenuItems();
+                    showNotification(`${itemName} deleted successfully!`);
+                }
+            }
+        }
+
+        // Handle booking
+        function handleBooking(e) {
+            e.preventDefault();
+            
+            const booking = {
+                id: Date.now(),
+                name: document.getElementById('bookingName').value,
+                phone: document.getElementById('bookingPhone').value,
+                date: document.getElementById('bookingDate').value,
+                time: document.getElementById('bookingTime').value,
+                guests: document.getElementById('bookingGuests').value,
+                requests: document.getElementById('bookingRequests').value,
+                preOrder: document.getElementById('preOrder').checked,
+                status: 'pending',
+                timestamp: new Date()
+            };
+
+            bookings.push(booking);
+            
+            // Reset form
+            document.getElementById('bookingForm').reset();
+            
+            showNotification('Table booking request submitted successfully!');
+            
+            // Simulate WhatsApp confirmation
+            const whatsappMessage = `Table Booking Confirmed!\nBooking ID: ${booking.id}\nDate: ${booking.date}\nTime: ${booking.time}\nGuests: ${booking.guests}\nThank you for choosing Siriji Hotel & Kitchen!`;
+            console.log('WhatsApp message:', whatsappMessage);
+        }
+
+        // Handle contact form
+        function handleContact(e) {
+            e.preventDefault();
+            
+            const contact = {
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                phone: document.getElementById('contactPhone').value,
+                message: document.getElementById('contactMessage').value,
+                timestamp: new Date()
+            };
+
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            showNotification('Message sent successfully! We will get back to you soon.');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            
+            if (type === 'error') {
+                notification.className = 'notification bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg';
+            } else {
+                notification.className = 'notification bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Chatbot Functions
+        function toggleChatbot() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.classList.toggle('hidden');
+        }
+
+        function closeChatbot() {
+            document.getElementById('chatWindow').classList.add('hidden');
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addChatMessage(message, 'user');
+            input.value = '';
+
+            // Simulate AI response
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addChatMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function sendQuickMessage(message) {
+            addChatMessage(message, 'user');
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addChatMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function addChatMessage(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            
+            if (sender === 'user') {
+                messageDiv.className = 'bg-blue-500 text-white p-3 rounded-lg ml-8';
+                messageDiv.innerHTML = `<p class="text-sm">${message}</p>`;
+            } else {
+                messageDiv.className = 'bg-gray-100 p-3 rounded-lg mr-8';
+                messageDiv.innerHTML = `<p class="text-sm">${message}</p>`;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function generateAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('menu') || lowerMessage.includes('food') || lowerMessage.includes('show menu')) {
+                return `🍽️ Our menu includes:\n• Snacks (Samosa, Pakora, Spring Roll)\n• Breads (Naan, Roti, Garlic Bread)\n• Pizza (Margherita, Pepperoni, Veggie)\n• Burgers (Chicken, Veg, Cheese)\n• Sandwiches & Fast Food\n• Special Meals (Thali, Biryani)\n\nWould you like me to show you our full menu?`;
+            }
+            
+            if (lowerMessage.includes('popular') || lowerMessage.includes('recommend') || lowerMessage.includes('best')) {
+                return `⭐ Our most popular items are:\n• Margherita Pizza (₹250)\n• Chicken Burger (₹150)\n• Thali Special (₹350)\n• Biryani (₹280)\n• Garlic Bread (₹80)\n\nWould you like to order any of these?`;
+            }
+            
+            if (lowerMessage.includes('book') || lowerMessage.includes('table') || lowerMessage.includes('reservation')) {
+                return `🪑 I can help you book a table! You can:\n• Book online through our website\n• Call us at +91 98765 43210\n• WhatsApp us for instant booking\n\nWe're open Mon-Sun: 11:00 AM - 11:00 PM. How many guests will be dining?`;
+            }
+            
+            if (lowerMessage.includes('contact') || lowerMessage.includes('phone') || lowerMessage.includes('address')) {
+                return `📞 Contact Information:\n• Phone: +91 98765 43210\n• WhatsApp: +91 98765 43210\n• Address: 123 Food Street, Restaurant District\n• Email: info@sirijihotel.com\n• Hours: 11:00 AM - 11:00 PM (Daily)\n\nHow can I assist you further?`;
+            }
+            
+            if (lowerMessage.includes('delivery') || lowerMessage.includes('order')) {
+                return `🚚 We offer multiple ordering options:\n• Online ordering with FREE home delivery\n• Pickup (Free)\n• Dine-in\n• WhatsApp ordering\n\nDelivery time: 30-45 minutes. Would you like to place an order?`;
+            }
+            
+            if (lowerMessage.includes('price') || lowerMessage.includes('cost') || lowerMessage.includes('cheap')) {
+                return `💰 Our prices range from:\n• Snacks: ₹25-45\n• Breads: ₹20-80\n• Pizza: ₹250-320\n• Burgers: ₹120-180\n• Sandwiches: ₹100-140\n• Special Meals: ₹220-350\n\nWe offer great value for money with fresh, quality ingredients and FREE delivery!`;
+            }
+            
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                return `👋 Hello! Welcome to Siriji Hotel & Kitchen! I'm here to help you with:\n• Menu information\n• Order assistance\n• Table bookings\n• Restaurant details\n\nWhat would you like to know?`;
+            }
+            
+            if (lowerMessage.includes('thank') || lowerMessage.includes('thanks')) {
+                return `🙏 You're welcome! Is there anything else I can help you with today? I'm here to make your dining experience perfect!`;
+            }
+            
+            // Default response
+            return `🤖 I understand you're asking about "${message}". I can help you with:\n• Menu & food items\n• Order placement\n• Table booking\n• Restaurant information\n• Delivery details\n\nPlease let me know what specific information you need!`;
+        }
+
+        // Update delivery fee function
+        function updateDeliveryFee() {
+            const newFee = parseInt(document.getElementById('deliveryFeeInput').value) || 0;
+            deliveryFee = newFee;
+            
+            // Update cart display if cart is open
+            updateCartUI();
+            
+            showNotification(`Delivery fee updated to ₹${deliveryFee}!`);
+            
+            // Update the display text in settings
+            const currentFeeText = document.querySelector('#admin-settings p.text-gray-600');
+            if (currentFeeText) {
+                currentFeeText.textContent = `Current delivery fee: ₹${deliveryFee}${deliveryFee === 0 ? ' (Free Delivery)' : ''}`;
+            }
+        }
+
+        // Update restaurant settings
+        function updateRestaurantSettings() {
+            const status = document.getElementById('restaurantStatus').value;
+            const deliveryTime = document.getElementById('deliveryTime').value;
+            
+            showNotification(`Restaurant settings updated! Status: ${status}, Delivery time: ${deliveryTime} minutes`);
+        }
+
+        // Initialize the application
+        init();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98c3a0c2251d59ee',t:'MTc2MDA3MzIwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
